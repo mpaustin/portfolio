@@ -1,0 +1,69 @@
+.resume {
+  margin: 0 auto;
+  width: min(850px, 92%);
+  color: #183432;
+  text-align: left;
+  font:
+    16px/1.6 DM,
+    sans-serif;
+  overflow-wrap: anywhere;
+  padding-bottom: 50px;
+}
+.resume nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 22px 0 30px;
+  flex-wrap: wrap;
+}
+.resume nav a {
+  font-size: 14px;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+.resume nav a:first-child {
+  margin-right: auto;
+}
+.resume a {
+  color: #135952;
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+.resume [download] {
+  background: #143e35;
+  color: white;
+  border-radius: 9px;
+  padding: 0 12px;
+  text-decoration: none;
+}
+.resume h1,
+.resume h2 {
+  font:
+    normal 48px/1.1 Georgia,
+    serif;
+  letter-spacing: -0.04em;
+  margin: 10px 0;
+}
+.resume h2 {
+  font-size: 32px;
+  border-top: 1px solid #dce1df;
+  padding-top: 20px;
+  margin-top: 25px;
+}
+.resume h3 {
+  font-size: 18px;
+  margin: 18px 0 0;
+}
+.resume ul {
+  padding-left: 22px;
+  margin: 8px 0;
+}
+.resume li {
+  margin-bottom: 6px;
+}
+@media print {
+  .resume nav {
+    display: none;
+  }
+}

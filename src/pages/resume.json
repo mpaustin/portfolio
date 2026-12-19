@@ -1,0 +1,67 @@
+{
+  "roles": [
+    {
+      "heading": [
+        "Senior Software Engineer, Notable Finance | March 2024 - Present",
+        "Software Engineer | January 2022 - March 2024"
+      ],
+      "items": [
+        "Designed and implemented processor-agnostic payment rails for ACH, check, and card, enabling flexible fund transfers between internal and external accounts.",
+        "Architected and led development of a company-wide transaction management and accounting platform, replacing a legacy system and processing 4.7M+ entries totaling $1B+.",
+        "Stood up an MCP server with OAuth, session management, and audit logging, providing a controlled read path for AI agents and internal automation without direct database access.",
+        "Scaled customer-facing applications from a single partner to more than 1,200 brokerages and vendors.",
+        "Built services for generation of homeowner agreements, disclosures, and PDF forms from account data, including conditional language and field flattening when terms changed.",
+        "Owned scheduled financial reporting pipelines, automated generation, reprocessing after failure, and corrections when reported results drifted from source transactions."
+      ]
+    },
+    {
+      "heading": [
+        "Full Stack Developer (Full-time), Florida Blue | August 2021 - January 2022",
+        "Software Engineer, Revature | Dec 2019 - Aug 2021 (Florida Blue contract: Mar 2020 - Aug 2021)"
+      ],
+      "items": [
+        "Developed full-stack healthcare applications using React and Java, supporting department-wide operational workflows.",
+        "Built reusable React components and shared frontend modules used across multiple internal products.",
+        "Standardized business logic and application architecture, reducing code duplication by approximately 75% while improving maintainability and consistency."
+      ]
+    },
+    {
+      "heading": [
+        "Technical Services",
+        "Epic Systems | July 2018 - November 2018"
+      ],
+      "items": [
+        "Completed Epic’s technical new-hire training program first in a cohort of 20+ new hires.",
+        "Managed production electronic health record software issues, upgrades, and technical troubleshooting for a hospital system in Indianapolis."
+      ]
+    }
+  ],
+  "school": [
+    "University of Wisconsin-Madison College of Engineering",
+    "BS Materials Science & Engineering | May 2018",
+    "Varsity Football • Harry M. Clarke Memorial Scholarship • ASM Bergmann Seminar (1st Place)"
+  ],
+  "skills": [
+    "Languages: TypeScript, JavaScript, Java, Python, SQL",
+    "Frontend & Backend: React, Next.js, Remix, Node.js, Express, REST APIs",
+    "Data & Infrastructure: PostgreSQL, AWS, Docker, GitHub, Buildkite, Heroku, Vercel",
+    "Testing & Observability: Playwright, Jest, Sentry"
+  ],
+  "projects": [
+    [
+      "Cadence",
+      "https://github.com/mpaustin/cadence",
+      "personal Strava"
+    ],
+    [
+      "Congress Trades",
+      "https://github.com/mpaustin/congress-trades",
+      "trades mimicking members of Congress"
+    ],
+    [
+      "Rent Price Map",
+      "https://github.com/mpaustin/rent-price-map",
+      "rent/price ratios by county"
+    ]
+  ]
+}
