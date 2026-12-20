@@ -612,6 +612,14 @@
   accent-color: #814323;
   cursor: pointer;
 }
+/* Reserve space for the widest metric values so the scrubber never shifts. */
+.portfolio .replayControls span {
+  flex: 0 0 8ch;
+  text-align: right;
+}
+.portfolio .replayControls span:nth-of-type(2) {
+  flex-basis: 6ch;
+}
 .portfolio .replayControls span:last-child {
   color: #a51b31;
 }
