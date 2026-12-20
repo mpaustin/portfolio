@@ -289,7 +289,7 @@ export default function HomePage() {
         <div className="intro">
           <h3>VeloReplay</h3>
           <p>
-            So I can relive the pain and suffering I just went through on that 17% climb
+            So I can relive the pain and suffering I just went through on that 17% climb.
           </p>
           {urls.veloreplay && (
             <a className="source" href={urls.veloreplay} target="_blank" rel="noopener noreferrer">
