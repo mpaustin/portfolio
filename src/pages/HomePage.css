@@ -563,3 +563,74 @@
     font-size: 11px;
   }
 }
+
+.portfolio .feature + .feature {
+  margin-top: 24px;
+}
+.portfolio .replayPreview {
+  min-width: 0;
+  border-radius: 15px;
+  border: 1px solid #ddd2bf;
+  overflow: hidden;
+}
+.portfolio .replayMap {
+  position: relative;
+}
+.portfolio .replayMap svg {
+  width: 100%;
+  display: block;
+}
+.portfolio .replayMap .micro {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #fbf8f1ee;
+  border-radius: 6px;
+  padding: 5px 9px;
+}
+.portfolio .replayControls {
+  display: flex;
+  align-items: center;
+  gap: 3%;
+  padding: 12px 3%;
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.portfolio .replayControls button {
+  background: #814323;
+  color: #fbf8f1;
+  min-height: 34px;
+  width: 34px;
+  padding: 0;
+  flex-shrink: 0;
+}
+.portfolio .replayControls button:hover {
+  background: #56341e;
+}
+.portfolio .replayControls input {
+  flex: 1;
+  min-width: 0;
+  height: 26px;
+  accent-color: #814323;
+  cursor: pointer;
+}
+.portfolio .replayControls span:last-child {
+  color: #a51b31;
+}
+@media (max-width: 600px) {
+  .portfolio .replayControls {
+    font-size: 12px;
+    gap: 2.5%;
+  }
+  .portfolio .replayMap .micro {
+    font-size: 9px;
+    top: 6px;
+    left: 6px;
+  }
+  .portfolio .replayFeature .intro .source {
+    position: static;
+    margin-top: 4px;
+  }
+}

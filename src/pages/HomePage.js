@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import ReplayPreview from "./ReplayPreview";
 import snapshot from "./projectData.json";
 import portrait from "../images/headshot.jpeg";
 import ratios from "../images/ratios.png";
@@ -283,6 +284,21 @@ export default function HomePage() {
           <Source repo="cadence" />
         </div>
         <Ride />
+      </article>
+      <article className="feature replayFeature">
+        <div className="intro">
+          <h3>VeloReplay</h3>
+          <p>
+            I built VeloReplay to revisit rides in 3D. Follow the cyclist over
+            each climb and see how speed, power and heart rate change along the way.
+          </p>
+          {urls.veloreplay && (
+            <a className="source" href={urls.veloreplay} target="_blank" rel="noopener noreferrer">
+              Open with Cadence <span aria-hidden="true" className="arrow" />
+            </a>
+          )}
+        </div>
+        <ReplayPreview />
       </article>
       <div className="pair">
         <article>
