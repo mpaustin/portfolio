@@ -208,7 +208,7 @@
   height: 160px;
   overflow: visible;
 }
-.portfolio svg path[stroke] {
+.portfolio svg:not(.replayArtwork) path[stroke] {
   vector-effect: non-scaling-stroke;
   stroke-width: 2;
   stroke-linejoin: round;
@@ -385,7 +385,7 @@
   .portfolio svg {
     height: 135px;
   }
-  .portfolio svg path[stroke] {
+  .portfolio svg:not(.replayArtwork) path[stroke] {
     stroke-width: 1.5;
   }
   .portfolio .trades,
@@ -578,6 +578,9 @@
 }
 .portfolio .replayMap svg {
   width: 100%;
+  height: auto;
+  aspect-ratio: 640 / 255;
+  overflow: hidden;
   display: block;
 }
 .portfolio .replayMap .micro {

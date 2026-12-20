@@ -58,7 +58,7 @@ export default function ReplayPreview() {
   return (
     <div className="replayPreview">
       <div className="replayMap">
-        <svg viewBox="0 0 640 255" role="img" aria-label="Cyclist on a simulated winding route">
+        <svg className="replayArtwork" viewBox="0 0 640 255" role="img" aria-label="Cyclist on a simulated winding route">
           {terrain}
           <path ref={path} d={course} fill="none" />
           {point && (
