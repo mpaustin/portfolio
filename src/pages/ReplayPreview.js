@@ -36,24 +36,53 @@ export default function ReplayPreview() {
   const [progress, setProgress] = useState(0.47);
   const [playing, setPlaying] = useState(false);
   const [point, setPoint] = useState(null);
+  const progressRef = useRef(0.47);
+  const playback = useRef(null);
+
   useEffect(() => {
     const line = path.current;
     setPoint(line.getPointAtLength(line.getTotalLength() * progress));
-    if (progress >= 1) setPlaying(false);
   }, [progress]);
-  useEffect(() => {
-    if (!playing) return;
-    let frame;
-    let last = performance.now();
+
+  useEffect(() => () => {
+    const run = playback.current;
+    playback.current = null;
+    if (run) cancelAnimationFrame(run.frame);
+  }, []);
+
+  const seek = (value) => {
+    progressRef.current = value;
+    setProgress(value);
+  };
+  const pause = () => {
+    const run = playback.current;
+    playback.current = null;
+    if (run) cancelAnimationFrame(run.frame);
+    setPlaying(false);
+  };
+  const toggle = () => {
+    if (playback.current) {
+      pause();
+      return;
+    }
+    if (progressRef.current >= 1) seek(0);
+    const run = { frame: null, last: performance.now() };
+    playback.current = run;
+    setPlaying(true);
     const advance = (now) => {
-      const dt = Math.max(0, Math.min(now - last, 100));
-      last = now;
-      setProgress((p) => Math.min(1, p + dt / 18000));
-      frame = requestAnimationFrame(advance);
+      if (playback.current !== run) return;
+      const dt = Math.max(0, Math.min(now - run.last, 100));
+      run.last = now;
+      const next = Math.min(1, progressRef.current + dt / 18000);
+      seek(next);
+      if (next >= 1) {
+        pause();
+      } else if (playback.current === run) {
+        run.frame = requestAnimationFrame(advance);
+      }
     };
-    frame = requestAnimationFrame(advance);
-    return () => cancelAnimationFrame(frame);
-  }, [playing]);
+    run.frame = requestAnimationFrame(advance);
+  };
   const effort = Math.sin(progress * 17) + 0.4 * Math.sin(progress * 41);
   return (
     <div className="replayPreview">
@@ -73,16 +102,15 @@ export default function ReplayPreview() {
             </g>
           )}
         </svg>
-        <span className="micro">Sample ride</span>
       </div>
       <div className="replayControls">
-        <button type="button" aria-label={playing ? "Pause sample ride" : "Play sample ride"}
-          onClick={() => { if (progress >= 1) setProgress(0); setPlaying(!playing); }}>
+        <button type="button" aria-label={playing ? "Pause preview" : "Play preview"}
+          onClick={toggle}>
           {playing ? "Ⅱ" : "▶"}
         </button>
         <input type="range" min="0" max="1000" value={Math.round(progress * 1000)}
-          aria-label="Sample ride progress" aria-valuetext={Math.round(progress * 100) + "%"}
-          onChange={(event) => setProgress(Number(event.target.value) / 1000)} />
+          aria-label="Replay progress" aria-valuetext={Math.round(progress * 100) + "%"}
+          onChange={(event) => seek(Number(event.target.value) / 1000)} />
         <span>{(18 - 3 * effort).toFixed(1)} mph</span>
         <span>{Math.round(209 + 49 * effort)} W</span>
         <span>{Math.round(145 + 10 * Math.sin(progress * 17 - 0.5))} bpm</span>
